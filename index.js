@@ -25,8 +25,10 @@ io.on('connection', (socket) => {
         console.log('message: ' + msg);
     });
 });
-server.listen(3000, () => {
-    console.log('listening on *:3000');
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, () => {
+    console.log(`listening on *:${PORT}`);
 });
 io.on('connection', (socket) => {
     socket.on('chat message', (msg) => {
